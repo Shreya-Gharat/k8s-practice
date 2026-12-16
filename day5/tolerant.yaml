@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: tolerant
+  namespace: dev
+spec:
+  tolerations:
+    - key: "dedicated"
+      operator: "Equal"
+      value: "gpu"
+      effect: "NoSchedule"
+  nodeSelector:
+    disktype: hdd
+  containers:
+    - name: app
+      image: nginx:1.25
