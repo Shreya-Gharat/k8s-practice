@@ -1,0 +1,33 @@
+replicaCount: 2
+
+image:
+  repository: nginx
+  tag: "1.25"
+
+message: "Hello from Helm"
+secretName: webapp-secret
+
+service:
+  port: 80
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 32Mi
+  limits:
+    cpu: 200m
+    memory: 64Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 50
+
+ingress:
+  enabled: true
+  host: webapp.local
+
+persistence:
+  enabled: false
+  size: 50Mi
